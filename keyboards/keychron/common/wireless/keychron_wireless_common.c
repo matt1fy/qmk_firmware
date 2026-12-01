@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 /* Copyright 2022 ~ 2025 @ Keychron (https://www.keychron.com)
+=======
+/* Copyright 2022 @ Keychron (https://www.keychron.com)
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -7,6 +11,7 @@
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+<<<<<<< HEAD
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU General Public License for more details.
  *
@@ -29,11 +34,34 @@
 #elif defined(KC_BLUETOOTH_ENABLE)
 #    include "ckbt51.h"
 #endif
+=======
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#include QMK_KEYBOARD_H
+#ifdef LK_WIRELESS_ENABLE
+#    include "lkbt51.h"
+#    include "wireless.h"
+#    include "indicator.h"
+#    include "transport.h"
+#    include "battery.h"
+#    include "bat_level_animation.h"
+#    include "lpm.h"
+#    include "keychron_wireless_common.h"
+#    include "keychron_task.h"
+#endif
+#include "keychron_common.h"
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
 bool firstDisconnect = true;
 
 static uint32_t pairing_key_timer;
 static uint8_t  host_idx = 0;
+<<<<<<< HEAD
 extern uint16_t connected_idle_time;
 #if defined(KC_BLUETOOTH_ENABLE)
 static uint32_t kc_bt_reset_timer = 0;
@@ -81,6 +109,16 @@ bool process_record_keychron_wireless(uint16_t keycode, keyrecord_t *record) {
                         // wait_ms(50);
                     }
 #endif
+=======
+
+bool process_record_keychron_wireless(uint16_t keycode, keyrecord_t *record) {
+    static uint8_t host_idx;
+
+    switch (keycode) {
+        case BT_HST1 ... BT_HST3:
+            if (get_transport() == TRANSPORT_BLUETOOTH) {
+                if (record->event.pressed) {
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
                     host_idx = keycode - BT_HST1 + 1;
 
                     pairing_key_timer = timer_read32();
@@ -91,6 +129,7 @@ bool process_record_keychron_wireless(uint16_t keycode, keyrecord_t *record) {
                 }
             }
             break;
+<<<<<<< HEAD
 
 #if defined(P24G_MODE_SELECT_PIN) || defined(KEYCOMBO_CONN_SWITCH_ENABLE)
         case P2P4G:
@@ -109,6 +148,11 @@ bool process_record_keychron_wireless(uint16_t keycode, keyrecord_t *record) {
                     set_transport(TRANSPORT_P2P4);
 #        endif
 #    endif
+=======
+        case P2P4G:
+            if (get_transport() == TRANSPORT_P2P4) {
+                if (record->event.pressed) {
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
                     host_idx = P24G_INDEX;
 
                     pairing_key_timer = timer_read32();
@@ -118,6 +162,7 @@ bool process_record_keychron_wireless(uint16_t keycode, keyrecord_t *record) {
                 }
             }
             break;
+<<<<<<< HEAD
 #endif
 
 #ifdef KEYCOMBO_CONN_SWITCH_ENABLE
@@ -139,6 +184,8 @@ bool process_record_keychron_wireless(uint16_t keycode, keyrecord_t *record) {
             break;
 #endif
 
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #if (defined(LED_MATRIX_ENABLE) || defined(RGB_MATRIX_ENABLE)) && defined(BAT_LEVEL_LED_LIST)
         case BAT_LVL:
             if ((get_transport() & TRANSPORT_WIRELESS) && !usb_power_connected()) {
@@ -148,19 +195,25 @@ bool process_record_keychron_wireless(uint16_t keycode, keyrecord_t *record) {
 #endif
 
         default:
+<<<<<<< HEAD
 #ifdef USB_INDICATION_LED_INDEX
             if (get_transport() == TRANSPORT_USB && !usb_power_connected()) {
                 rgb_matrix_set_suspend_state(false);
                 if (USBD1.state != USB_ACTIVE) indicator_set(WT_RECONNECTING, USB_HOST_INDEX);
             }
 #endif
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
             break;
     }
 
     return true;
 }
 
+<<<<<<< HEAD
 #ifdef LK_WIRELESS_ENABLE
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 void lkbt51_param_init(void) {
     /* Set bluetooth device name */
     lkbt51_set_local_name(PRODUCT);
@@ -168,12 +221,17 @@ void lkbt51_param_init(void) {
     // clang-format off
     /* Set bluetooth parameters */
     module_param_t param = {.event_mode             = 0x02,
+<<<<<<< HEAD
                             .connected_idle_timeout = connected_idle_time,
+=======
+                            .connected_idle_timeout = 7200,
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
                             .pairing_timeout        = 180,
                             .pairing_mode           = 0,
                             .reconnect_timeout      = 5,
                             .report_rate            = 90,
                             .vendor_id_source       = 1,
+<<<<<<< HEAD
 #if (VID == 0x3434 || VID == 0x362D)
                             .verndor_id             = VID, // Must be 0x3434 or 0x362D
 #endif
@@ -230,6 +288,25 @@ void wireless_enter_disconnected_kb(uint8_t host_idx, uint8_t reason) {
         ckbt51_param_init();
         kc_bt_reset_timer = timer_read32();
 #endif
+=======
+                            .verndor_id             = 0x3434, // Must be 0x3434
+                            .product_id             = PRODUCT_ID};
+    // clang-format on
+    lkbt51_set_param(&param);
+}
+
+void wireless_enter_reset_kb(uint8_t reason) {
+    lkbt51_param_init();
+}
+
+void wireless_enter_disconnected_kb(uint8_t host_idx) {
+    /* CKBT51 bluetooth module boot time is slower, it enters disconnected after boot,
+       so we place initialization here. */
+    if (firstDisconnect && timer_read32() < 1000) {
+        lkbt51_param_init();
+        if (get_transport() == TRANSPORT_BLUETOOTH) wireless_connect();
+        firstDisconnect = false;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     }
 }
 
@@ -240,6 +317,7 @@ void keychron_wireless_common_task(void) {
             wireless_pairing_ex(host_idx, NULL);
         }
     }
+<<<<<<< HEAD
 #if defined(KC_BLUETOOTH_ENABLE)
     if (kc_bt_reset_timer && timer_elapsed32(kc_bt_reset_timer) > 2000) {
         kc_bt_reset_timer = 0;
@@ -276,11 +354,23 @@ void wireless_pre_task(void) {
 
         if (pins_state != dip_switch_state) {
             dip_switch_state = pins_state;
+=======
+}
+
+void wireless_pre_task(void) {
+    static uint8_t  mode = 0;
+    static uint32_t time = 0;
+
+    if (time == 0) {
+        if ((readPin(BT_MODE_SELECT_PIN) << 1 | readPin(P2P4_MODE_SELECT_PIN)) != mode) {
+            mode = readPin(BT_MODE_SELECT_PIN) << 1 | readPin(P2P4_MODE_SELECT_PIN);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
             time = timer_read32();
         }
     }
 
     if ((time && timer_elapsed32(time) > 100) || get_transport() == TRANSPORT_NONE) {
+<<<<<<< HEAD
         uint8_t pins_state = (gpio_read_pin(BT_MODE_SELECT_PIN) << 1)
 #    ifdef P24G_MODE_SELECT_PIN
                              | gpio_read_pin(P24G_MODE_SELECT_PIN)
@@ -296,12 +386,19 @@ void wireless_pre_task(void) {
                     set_transport(TRANSPORT_BLUETOOTH);
                     break;
 #    else
+=======
+        if ((readPin(BT_MODE_SELECT_PIN) << 1 | readPin(P2P4_MODE_SELECT_PIN)) == mode) {
+            time = 0;
+
+            switch (mode) {
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
                 case 0x01:
                     set_transport(TRANSPORT_BLUETOOTH);
                     break;
                 case 0x02:
                     set_transport(TRANSPORT_P2P4);
                     break;
+<<<<<<< HEAD
 #    endif
                 default:
                     set_transport(TRANSPORT_USB);
@@ -340,3 +437,17 @@ void notify_usb_device_state_change_kb(enum usb_device_state usb_device_state) {
     notify_usb_device_state_change_user(usb_device_state);
 }
 #endif
+=======
+                case 0x03:
+                    set_transport(TRANSPORT_USB);
+                    break;
+                default:
+                    break;
+            }
+        } else {
+            mode = readPin(BT_MODE_SELECT_PIN) << 1 | readPin(P2P4_MODE_SELECT_PIN);
+            time = timer_read32();
+        }
+    }
+}
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)

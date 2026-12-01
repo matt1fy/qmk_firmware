@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 /* Copyright 2023 ~ 2025 @ lokher (https://www.keychron.com)
+=======
+/* Copyright 2023 @ lokher (https://www.keychron.com)
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -7,11 +11,19 @@
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+<<<<<<< HEAD
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
+=======
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
  */
 
 #include "quantum.h"
@@ -24,10 +36,13 @@
 #include "rtc_timer.h"
 #include "keychron_wireless_common.h"
 #include "keychron_task.h"
+<<<<<<< HEAD
 #include "wireless_config.h"
 #include "keychron_raw_hid.h"
 #include "raw_hid.h"
 #include "eeprom.h"
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
 extern uint8_t         pairing_indication;
 extern host_driver_t   chibios_driver;
@@ -35,6 +50,13 @@ extern report_buffer_t kb_rpt;
 extern uint32_t        retry_time_buffer;
 extern uint8_t         retry;
 
+<<<<<<< HEAD
+=======
+#ifdef NKRO_ENABLE
+extern nkro_t nkro;
+#endif
+
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 static uint8_t host_index = 0;
 static uint8_t led_state  = 0;
 
@@ -43,15 +65,19 @@ static wt_state_t wireless_state           = WT_RESET;
 static bool       pincodeEntry             = false;
 uint8_t           wireless_report_protocol = true;
 
+<<<<<<< HEAD
 uint16_t backlit_disable_time = CONNECTED_BACKLIGHT_DISABLE_TIMEOUT;
 uint16_t connected_idle_time  = CONNECTED_IDLE_TIME;
 
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 /* declarations */
 uint8_t wreless_keyboard_leds(void);
 void    wireless_send_keyboard(report_keyboard_t *report);
 void    wireless_send_nkro(report_nkro_t *report);
 void    wireless_send_mouse(report_mouse_t *report);
 void    wireless_send_extra(report_extra_t *report);
+<<<<<<< HEAD
 void    wireless_send_joystick(report_joystick_t *report);
 void    wireless_send_xinput(report_xinput_t *report);
 void    wireless_send_raw_hid(uint8_t *data, uint8_t len);
@@ -70,14 +96,23 @@ host_driver_t wireless_driver = {
     wireless_send_raw_hid,
 #endif
 };
+=======
+bool    process_record_wireless(uint16_t keycode, keyrecord_t *record);
+
+/* host struct */
+host_driver_t wireless_driver = {wreless_keyboard_leds, wireless_send_keyboard, wireless_send_nkro, wireless_send_mouse, wireless_send_extra};
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
 #define WT_EVENT_QUEUE_SIZE 16
 wireless_event_t wireless_event_queue[WT_EVENT_QUEUE_SIZE];
 uint8_t          wireless_event_queue_head;
 uint8_t          wireless_event_queue_tail;
 
+<<<<<<< HEAD
 bool wireless_lpm_set(uint8_t *data);
 
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 void wireless_event_queue_init(void) {
     // Initialise the event queue
     memset(&wireless_event_queue, 0, sizeof(wireless_event_queue));
@@ -105,6 +140,7 @@ static inline bool wireless_event_dequeue(wireless_event_t *event) {
     return true;
 }
 
+<<<<<<< HEAD
 #if defined(EECONFIG_BASE_WIRELESS_CONFIG)
 void wireless_config_reset(void) {
     uint8_t data[4] = {0};
@@ -142,6 +178,8 @@ void wireless_config_save(void) {
 }
 #endif
 
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 /*
  * Bluetooth init.
  */
@@ -154,7 +192,11 @@ void wireless_init(void) {
 #endif
     indicator_init();
 #ifdef BLUETOOTH_INT_INPUT_PIN
+<<<<<<< HEAD
     gpio_set_pin_input_high(BLUETOOTH_INT_INPUT_PIN);
+=======
+    setPinInputHigh(BLUETOOTH_INT_INPUT_PIN);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #endif
 
     battery_init();
@@ -162,9 +204,22 @@ void wireless_init(void) {
 #if HAL_USE_RTC
     rtc_timer_init();
 #endif
+<<<<<<< HEAD
 
 #if defined(EECONFIG_BASE_WIRELESS_CONFIG)
     wireless_config_load();
+=======
+#ifdef NKRO_ENABLE
+    keymap_config.raw = eeconfig_read_keymap();
+    nkro.usb          = keymap_config.nkro;
+#    ifdef WIRELESS_NKRO_ENABLE
+    nkro.bluetooth = keymap_config.nkro;
+#    endif
+#endif
+#ifdef KEYCHRON_CALLBACK_ENABLE
+    register_wt_tasks();
+    register_record_process(process_record_wireless, false);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #endif
 }
 
@@ -192,9 +247,13 @@ void wireless_pairing(void) {
 void wireless_pairing_ex(uint8_t host_idx, void *param) {
     kc_printf("wireless_pairing_ex %d\n\r", host_idx);
     if (battery_is_critical_low()) return;
+<<<<<<< HEAD
 #if defined(KC_BLUETOOTH_ENABLE)
     ckbt51_param_init();
 #endif
+=======
+
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     if (wireless_transport.pairing_ex) wireless_transport.pairing_ex(host_idx, param);
     wireless_state = WT_PARING;
 
@@ -288,34 +347,59 @@ static void wireless_enter_connected(uint8_t host_idx) {
     clear_keyboard();
 
     /* Enable NKRO since it may be disabled in pin code entry */
+<<<<<<< HEAD
 #if defined(NKRO_ENABLE) && !defined(WIRELESS_NKRO_ENABLE)
+=======
+#if defined(NKRO_ENABLE) && defined(WIRELESS_NKRO_ENABLE)
+    keymap_config.nkro = nkro.bluetooth;
+#else
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     keymap_config.nkro = false;
 #endif
 
     wireless_enter_connected_kb(host_idx);
+<<<<<<< HEAD
     if (battery_is_empty()) {
         indicator_battery_low_enable(true);
     }
     if (wireless_transport.update_bat_level) wireless_transport.update_bat_level(battery_get_percentage());
     lpm_timer_reset();
+=======
+#ifdef BAT_LOW_LED_PIN
+    if (battery_is_empty()) {
+        indicator_battery_low_enable(true);
+    }
+#endif
+    if (wireless_transport.update_bat_level) wireless_transport.update_bat_level(battery_get_percentage());
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 }
 
 /* Enters disconnected state. Upon entering this state we perform the following actions:
  *   - change state to DISCONNECTED
  *   - set disconnected indication
  */
+<<<<<<< HEAD
 static void wireless_enter_disconnected(uint8_t host_idx, uint8_t reason) {
     kc_printf("wireless_disconnected %d, %d\n\r", host_idx, reason);
 
     uint8_t previous_state = wireless_state;
     led_state              = 0;
     if (get_transport() & TRANSPORT_WIRELESS) led_update_kb((led_t)led_state);
+=======
+static void wireless_enter_disconnected(uint8_t host_idx) {
+    kc_printf("wireless_disconnected %d\n\r", host_idx);
+
+    uint8_t previous_state = wireless_state;
+    led_state              = 0;
+    led_update_kb((led_t)led_state);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
     wireless_state = WT_DISCONNECTED;
 
     if (previous_state == WT_CONNECTED) {
         lpm_timer_reset();
         indicator_set(WT_SUSPEND, host_idx);
+<<<<<<< HEAD
     } else {
         indicator_set(wireless_state, host_idx);
     }
@@ -325,14 +409,29 @@ static void wireless_enter_disconnected(uint8_t host_idx, uint8_t reason) {
         indicator_set_backlit_timeout(DISCONNECTED_BACKLIGHT_DISABLE_TIMEOUT * 1000);
     }
 #endif
+=======
+    } else
+        indicator_set(wireless_state, host_idx);
+
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #ifndef DISABLE_REPORT_BUFFER
     report_buffer_init();
 #endif
     retry = 0;
+<<<<<<< HEAD
     wireless_enter_disconnected_kb(host_idx, reason);
 
     indicator_battery_low_enable(false);
     battery_timer_reset();
+=======
+    wireless_enter_disconnected_kb(host_idx);
+#ifdef BAT_LOW_LED_PIN
+    indicator_battery_low_enable(false);
+#endif
+#if defined(LOW_BAT_IND_INDEX)
+    indicator_battery_low_backlit_enable(false);
+#endif
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 }
 
 /* Enter pin code entry state. */
@@ -346,23 +445,32 @@ static void wireless_enter_bluetooth_pin_code_entry(void) {
 
 /* Exit pin code entry state. */
 static void wireless_exit_bluetooth_pin_code_entry(void) {
+<<<<<<< HEAD
 #if defined(NKRO_ENABLE) || defined(WIRELESS_NKRO_ENABLE)
     eeconfig_read_keymap(&keymap_config);
+=======
+#if defined(NKRO_ENABLE)
+    keymap_config.nkro = true;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #endif
     pincodeEntry = false;
     wireless_exit_bluetooth_pin_code_entry_kb();
 }
 
+<<<<<<< HEAD
 bool is_wireless_pin_code_entry(void) {
     return pincodeEntry;
 }
 
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 /* Enters disconnected state. Upon entering this state we perform the following actions:
  *   - change state to DISCONNECTED
  *   - set disconnected indication
  */
 static void wireless_enter_sleep(void) {
     kc_printf("wireless_enter_sleep %d\n\r", wireless_state);
+<<<<<<< HEAD
     uint8_t prev_state = wireless_state;
     led_state          = 0;
     if (get_transport() & TRANSPORT_WIRELESS) led_update_kb((led_t)led_state);
@@ -376,6 +484,22 @@ static void wireless_enter_sleep(void) {
         indicator_set(wireless_state, 0);
 
         indicator_battery_low_enable(false);
+=======
+
+    led_state = 0;
+    if (wireless_state == WT_PARING) {
+        wireless_state = WT_SUSPEND;
+        kc_printf("WT_SUSPEND\n\r");
+
+        wireless_enter_sleep_kb();
+        indicator_set(wireless_state, 0);
+#ifdef BAT_LOW_LED_PIN
+        indicator_battery_low_enable(false);
+#endif
+#if defined(LOW_BAT_IND_INDEX)
+        indicator_battery_low_backlit_enable(false);
+#endif
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     }
 }
 
@@ -383,7 +507,11 @@ __attribute__((weak)) void wireless_enter_reset_kb(uint8_t reason) {}
 __attribute__((weak)) void wireless_enter_discoverable_kb(uint8_t host_idx) {}
 __attribute__((weak)) void wireless_enter_reconnecting_kb(uint8_t host_idx) {}
 __attribute__((weak)) void wireless_enter_connected_kb(uint8_t host_idx) {}
+<<<<<<< HEAD
 __attribute__((weak)) void wireless_enter_disconnected_kb(uint8_t host_idx, uint8_t reason) {}
+=======
+__attribute__((weak)) void wireless_enter_disconnected_kb(uint8_t host_idx) {}
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 __attribute__((weak)) void wireless_enter_bluetooth_pin_code_entry_kb(void) {}
 __attribute__((weak)) void wireless_exit_bluetooth_pin_code_entry_kb(void) {}
 __attribute__((weak)) void wireless_enter_sleep_kb(void) {}
@@ -405,18 +533,30 @@ extern keymap_config_t keymap_config;
 
 void wireless_send_keyboard(report_keyboard_t *report) {
     if (battery_is_critical_low()) return;
+<<<<<<< HEAD
     if (wireless_state == WT_PARING && !pincodeEntry) return;
     if (wireless_state == WT_CONNECTED || (wireless_state == WT_PARING && pincodeEntry)) {
         if (wireless_transport.send_keyboard) {
 #ifndef DISABLE_REPORT_BUFFER
             bool empty = report_buffer_is_empty();
 
+=======
+
+    if (wireless_state == WT_PARING && !pincodeEntry) return;
+
+    if (wireless_state == WT_CONNECTED || (wireless_state == WT_PARING && pincodeEntry)) {
+        if (wireless_transport.send_keyboard) {
+#ifndef DISABLE_REPORT_BUFFER
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
             report_buffer_t report_buffer;
             report_buffer.type = REPORT_TYPE_KB;
             memcpy(&report_buffer.keyboard, report, sizeof(report_keyboard_t));
             report_buffer_enqueue(&report_buffer);
+<<<<<<< HEAD
 
             if (empty) report_buffer_task();
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #else
             wireless_transport.send_keyboard(&report->mods);
 #endif
@@ -434,14 +574,21 @@ void wireless_send_nkro(report_nkro_t *report) {
     if (wireless_state == WT_CONNECTED || (wireless_state == WT_PARING && pincodeEntry)) {
         if (wireless_transport.send_nkro) {
 #ifndef DISABLE_REPORT_BUFFER
+<<<<<<< HEAD
             bool empty = report_buffer_is_empty();
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
             report_buffer_t report_buffer;
             report_buffer.type = REPORT_TYPE_NKRO;
             memcpy(&report_buffer.nkro, report, sizeof(report_nkro_t));
             report_buffer_enqueue(&report_buffer);
 
+<<<<<<< HEAD
             if (empty) report_buffer_task();
+=======
+            wireless_transport.send_nkro(&report->mods);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #else
             wireless_transport.send_nkro(&report->mods);
 #endif
@@ -499,6 +646,7 @@ void wireless_send_extra(report_extra_t *report) {
     }
 }
 
+<<<<<<< HEAD
 void wireless_send_joystick(report_joystick_t *report) {
 #ifdef JOYSTICK_ENABLE
     if (battery_is_critical_low()) return;
@@ -544,6 +692,15 @@ void wireless_send_raw_hid(uint8_t *data, uint8_t len) {
 
 void wireless_low_battery_shutdown(void) {
     indicator_battery_low_enable(false);
+=======
+void wireless_low_battery_shutdown(void) {
+#ifdef BAT_LOW_LED_PIN
+    indicator_battery_low_enable(false);
+#endif
+#if defined(LOW_BAT_IND_INDEX)
+    indicator_battery_low_backlit_enable(false);
+#endif
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
     report_buffer_init();
     clear_keyboard(); //
@@ -587,7 +744,11 @@ void wireless_event_task(void) {
                 wireless_enter_reconnecting(event.params.hostIndex);
                 break;
             case EVT_DISCONNECTED:
+<<<<<<< HEAD
                 wireless_enter_disconnected(event.params.hostIndex, event.data);
+=======
+                wireless_enter_disconnected(event.params.hostIndex);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
                 break;
             case EVT_BT_PINCODE_ENTRY:
                 wireless_enter_bluetooth_pin_code_entry();
@@ -607,6 +768,7 @@ void wireless_event_task(void) {
             case EVT_CONECTION_INTERVAL:
                 report_buffer_set_inverval(event.params.interval);
                 break;
+<<<<<<< HEAD
 #if defined(RAW_ENABLE) && defined(WILRESS_RAW_ENABLE)
             case EVT_RAW_HID:
 #    ifdef VIA_ENABLE
@@ -617,6 +779,8 @@ void wireless_event_task(void) {
                 lpm_timer_reset();
                 break;
 #endif
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
             default:
                 break;
         }
@@ -635,6 +799,7 @@ void wireless_task(void) {
     lpm_task();
 }
 
+<<<<<<< HEAD
 void send_string_task(void) {
     if ((get_transport() & TRANSPORT_WIRELESS) && wireless_get_state() == WT_CONNECTED) {
         wireless_transport.task();
@@ -643,6 +808,8 @@ void send_string_task(void) {
 #endif
     }
 }
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 wt_state_t wireless_get_state(void) {
     return wireless_state;
 };
@@ -651,15 +818,29 @@ bool process_record_wireless(uint16_t keycode, keyrecord_t *record) {
     if (get_transport() & TRANSPORT_WIRELESS) {
         lpm_timer_reset();
 
+<<<<<<< HEAD
         if (battery_is_empty() && wireless_get_state() == WT_CONNECTED && record->event.pressed) {
             indicator_battery_low_enable(true);
         }
+=======
+#if defined(BAT_LOW_LED_PIN) || defined(LOW_BAT_IND_INDEX)
+        if (battery_is_empty() && wireless_get_state() == WT_CONNECTED && record->event.pressed) {
+#    if defined(BAT_LOW_LED_PIN)
+            indicator_battery_low_enable(true);
+#    endif
+#    if defined(LOW_BAT_IND_INDEX)
+            indicator_battery_low_backlit_enable(true);
+#    endif
+        }
+#endif
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     }
 
     if (!process_record_keychron_wireless(keycode, record)) return false;
 
     return true;
 }
+<<<<<<< HEAD
 
 #if defined(EECONFIG_BASE_WIRELESS_CONFIG)
 bool wireless_lpm_get(uint8_t *data) {
@@ -740,3 +921,5 @@ void wireless_raw_hid_rx(uint8_t *data, uint8_t length) {
     data[2] = success ? 0 : 1;
 }
 #endif
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)

@@ -66,7 +66,10 @@ __attribute__((weak)) rgb_t rgb_matrix_hsv_to_rgb(hsv_t hsv) {
 #if defined(RGB_MATRIX_BRIGHTNESS_TURN_OFF_VAL) && (RGB_MATRIX_BRIGHTNESS_TURN_OFF_VAL >= RGB_MATRIX_MAXIMUM_BRIGHTNESS)
 #    pragma error("RGB_MATRIX_BRIGHTNESS_TURN_OFF_VAL must be less than RGB_MATRIX_MAXIMUM_BRIGHTNESS")
 #endif
+<<<<<<< HEAD
 
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 // globals
 rgb_config_t rgb_matrix_config; // TODO: would like to prefix this with g_ for global consistancy, do this in another pr
 uint32_t     g_rgb_timer;
@@ -78,12 +81,19 @@ last_hit_t g_last_hit_tracker;
 #endif // RGB_MATRIX_KEYREACTIVE_ENABLED
 
 // internals
+#ifdef RGB_MATRIX_DRIVER_SHUTDOWN_ENABLE
+static bool driver_shutdown = false;
+#endif
 static bool            suspend_state     = false;
 static uint8_t         rgb_last_enable   = UINT8_MAX;
 static uint8_t         rgb_last_effect   = UINT8_MAX;
 static effect_params_t rgb_effect_params = {0, LED_FLAG_ALL, false, 0};
 static rgb_task_states rgb_task_state    = SYNCING;
 #if RGB_MATRIX_TIMEOUT > 0
+<<<<<<< HEAD
+=======
+static uint32_t rgb_anykey_timer;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 static uint32_t rgb_matrix_timeout = RGB_MATRIX_TIMEOUT;
 #endif // RGB_MATRIX_TIMEOUT > 0
 #ifdef RGB_MATRIX_DRIVER_SHUTDOWN_ENABLE
@@ -106,7 +116,12 @@ uint8_t rgb_regions[RGB_MATRIX_LED_COUNT];
 EECONFIG_DEBOUNCE_HELPER(rgb_matrix, rgb_matrix_config);
 
 void rgb_matrix_increase_val_helper(bool write_to_eeprom);
+<<<<<<< HEAD
 void eeconfig_force_flush_rgb_matrix(void) {
+=======
+
+void eeconfig_update_rgb_matrix(void) {
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     eeconfig_flush_rgb_matrix(true);
 }
 
@@ -274,7 +289,11 @@ void rgb_matrix_test(void) {
     }
 }
 
+<<<<<<< HEAD
 __attribute__((weak)) void rgb_matrix_none_indicators(void) {
+=======
+void rgb_matrix_none_indicators(void) {
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     rgb_matrix_none_indicators_kb();
     rgb_matrix_none_indicators_user();
 }
@@ -440,7 +459,11 @@ void rgb_matrix_task(void) {
     // while suspended and just do a software shutdown. This is a cheap hack for now.
     bool suspend_backlight = suspend_state ||
 #if RGB_MATRIX_TIMEOUT > 0
+<<<<<<< HEAD
                              last_input_activity_elapsed() > rgb_matrix_timeout ||
+=======
+                             (rgb_anykey_timer > rgb_matrix_timeout) ||
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #endif // RGB_MATRIX_TIMEOUT > 0
                              false;
 
@@ -538,6 +561,9 @@ __attribute__((weak)) bool rgb_matrix_indicators_advanced_user(uint8_t led_min, 
 
 void rgb_matrix_init(void) {
     rgb_matrix_driver.init();
+#ifdef RGB_MATRIX_DRIVER_SHUTDOWN_ENABLE
+    driver_shutdown = false;
+#endif
 
 #ifdef RGB_MATRIX_KEYREACTIVE_ENABLED
     g_last_hit_tracker.count = 0;
@@ -596,8 +622,12 @@ void rgb_matrix_toggle(void) {
 
 void rgb_matrix_enable(void) {
     rgb_matrix_enable_noeeprom();
+<<<<<<< HEAD
     uint8_t mode = (rgb_matrix_config.mode << 2) | rgb_matrix_config.enable;
     eeprom_write_byte((uint8_t*)EECONFIG_RGB_MATRIX, mode);
+=======
+    eeconfig_flag_rgb_matrix(true);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #ifdef RGB_MATRIX_BRIGHTNESS_TURN_OFF_VAL
     while (rgb_matrix_config.hsv.v < RGB_MATRIX_BRIGHTNESS_TURN_OFF_VAL) {
         rgb_matrix_increase_val_helper(true);
@@ -858,12 +888,20 @@ void rgb_matrix_disable_timeout_set(uint32_t timeout) {
     rgb_matrix_timeout = timeout;
 }
 void rgb_matrix_disable_time_reset(void) {
+<<<<<<< HEAD
     void last_matrix_activity_trigger(void);
     last_matrix_activity_trigger();
 }
 
 bool rgb_matrix_timeouted(void) {
     return last_input_activity_elapsed() > rgb_matrix_timeout;
+=======
+    rgb_anykey_timer = 0;
+}
+
+bool rgb_matrix_timeouted(void) {
+    return (rgb_anykey_timer > rgb_matrix_timeout);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 }
 #endif
 
@@ -886,6 +924,7 @@ __attribute__((weak)) bool rgb_matrix_driver_allow_shutdown(void) {
     return true;
 };
 #endif
+<<<<<<< HEAD
 
 //----------------------------------------------------------
 // RGB Matrix naming
@@ -932,3 +971,5 @@ const char *rgb_matrix_get_mode_name(uint8_t mode) {
 }
 #    undef RGB_MATRIX_EFFECT
 #endif // RGB_MATRIX_MODE_NAME_ENABLE
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)

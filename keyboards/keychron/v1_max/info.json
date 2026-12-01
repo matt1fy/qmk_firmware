@@ -10,6 +10,7 @@
     },
     "features": {
         "bootmagic": true,
+<<<<<<< HEAD
         "extrakey": true,
         "mousekey": true,
         "dip_switch": true,
@@ -19,12 +20,22 @@
         "rgb_matrix": true,
         "raw": true,
         "send_string": true
+=======
+        "extrakey" : true,
+        "mousekey" : true,
+        "dip_switch" : true,
+        "nkro" : true,
+        "rgb_matrix": true,
+        "raw" : true,
+        "sendstring" : true
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     },
     "matrix_pins": {
         "cols": ["C6", "C7", "C8", "A14", "A15", "C10", "C11", "C13", "C14", "C15", "C0", "C1", "C2", "C3", "A0", "A1"],
         "rows": ["C12", "D2", "B3", "B4", "B5", "B6"]
     },
     "diode_direction": "ROW2COL",
+<<<<<<< HEAD
     "dip_switch": {
         "pins": ["A3"]
     },
@@ -39,6 +50,10 @@
     "rgb_matrix": {
         "driver": "snled27351_spi",
         "sleep": true,
+=======
+    "rgb_matrix": {
+        "driver": "snled27351_spi",
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
         "animations": {
             "band_spiral_val": true,
             "breathing": true,
@@ -66,6 +81,7 @@
     "eeprom": {
         "wear_leveling": {
             "driver": "embedded_flash",
+<<<<<<< HEAD
             "logical_size": 3072,
             "backing_size": 6144
         }
@@ -74,4 +90,14 @@
         "debounce_type": "custom"
     },
     "debounce": 50
+=======
+            "logical_size": 2048,
+            "backing_size": 4096
+        }
+    },
+    "build": {
+        "debounce_type": "sym_eager_pk"
+    },
+    "debounce": 20,
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 }

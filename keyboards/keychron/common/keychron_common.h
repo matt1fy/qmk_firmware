@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 /* Copyright 2023 ~ 2025 @ Keychron (https://www.keychron.com)
+=======
+/* Copyright 2023 @ Keychron (https://www.keychron.com)
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,17 +20,23 @@
 
 #pragma once
 
+<<<<<<< HEAD
 #include <stdint.h>
 #include <assert.h>
 #include "keycodes.h"
 
 #ifndef CUSTOM_KEYCODES_ENABLE
+=======
+#include "stdint.h"
+
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 // clang-format off
 enum {
     KC_LOPTN = QK_KB_0,
     KC_ROPTN,
     KC_LCMMD,
     KC_RCMMD,
+<<<<<<< HEAD
     KC_MAC_MISSION_CONTROL,
     KC_MAC_LAUCHPAD,
     KC_WIN_TASK_VIEW,
@@ -130,16 +140,61 @@ enum {
     KEY_PRESS_PROF_COMBO = KEY_PRESS_FN | KEY_PRESS_P,
 #endif
 };
+=======
+    KC_MCTRL,
+    KC_LNPAD,
+    KC_TASK_VIEW,
+    KC_FILE_EXPLORER,
+    KC_SCREEN_SHOT,
+    KC_CORTANA,
+    KC_SIRI,
+#ifdef LK_WIRELESS_ENABLE
+    BT_HST1,
+    BT_HST2,
+    BT_HST3,
+    P2P4G,
+    BAT_LVL,
+#else
+    BT_HST1 = _______,
+    BT_HST2 = _______,
+    BT_HST3 = _______,
+    P2P4G   = _______,
+    BAT_LVL = _______,
+#endif
+#ifdef DANANLOG_MATRIX
+    PROF1,
+    PROF2,
+    PROF3,
+#else
+    PROF1 = _______,
+    PROF2 = _______,
+    PROF3 = _______,
+#endif
+    NEW_SAFE_RANGE,
+};
+
+#define KC_TASK KC_TASK_VIEW
+#define KC_FILE KC_FILE_EXPLORER
+#define KC_SNAP KC_SCREEN_SHOT
+#define KC_CTANA KC_CORTANA
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
 typedef struct PACKED {
     uint8_t len;
     uint8_t keycode[3];
 } key_combination_t;
 
+<<<<<<< HEAD
 void keychron_common_init(void);
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 bool process_record_keychron_common(uint16_t keycode, keyrecord_t *record);
 void keychron_common_task(void);
 
 #ifdef ENCODER_ENABLE
 void encoder_cb_init(void);
 #endif
+<<<<<<< HEAD
+=======
+
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)

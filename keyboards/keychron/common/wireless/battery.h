@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 /* Copyright 2022 ~ 2025 @ lokher (https://www.keychron.com)
+=======
+/* Copyright 2022~2023 @ lokher (https://www.keychron.com)
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -7,6 +11,7 @@
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+<<<<<<< HEAD
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU General Public License for more details.
  *
@@ -16,6 +21,16 @@
 
 #pragma once
 #include "config.h"
+=======
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#pragma once
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
 enum {
     BAT_NOT_CHARGING = 0,
@@ -55,8 +70,17 @@ void     battery_calculate_voltage(bool vol_src_bt, uint16_t value);
 void     battery_set_voltage(uint16_t value);
 uint16_t battery_get_voltage(void);
 uint8_t  battery_get_percentage(void);
+<<<<<<< HEAD
 bool     battery_is_empty(void);
 bool     battery_is_critical_low(void);
 bool     battery_power_on_sample(void);
 void     battery_timer_reset(void);
 void     battery_task(void);
+=======
+void     indicator_battery_low_enable(bool enable);
+bool     battery_is_empty(void);
+bool     battery_is_critical_low(void);
+bool     battery_power_on_sample(void);
+
+void battery_task(void);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)

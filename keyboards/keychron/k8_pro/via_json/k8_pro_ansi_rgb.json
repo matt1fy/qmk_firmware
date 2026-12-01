@@ -69,11 +69,19 @@
     {"name": "Right Option", "title": "Right Option", "shortName": "ROpt"},
     {"name": "Left Cmd", "title": "Left Command", "shortName": "LCmd"},
     {"name": "Right Cmd", "title": "Right Command", "shortName": "RCmd"},
+<<<<<<< HEAD
     {"name": "Task View", "title": "Task View on Windows", "shortName": "Task"},
     {"name": "File Explorer", "title": "File Explorer on Windows", "shortName": "File"},
     {"name": "Screen shot", "title": "Screenshot on macOS", "shortName": "SShot"},
     {"name": "Cortana", "title": "Cortana on Windows 10", "shortName": "Cortana"},
     {"name": "Siri", "title": "Siri on macOS", "shortName": "Siri"},
+=======
+    {"name": "Task View", "title": "Task View in Windows", "shortName": "Task"},
+    {"name": "File Explorer", "title": "File Explorer in Windows", "shortName": "File"},
+    {"name": "Screen shot", "title": "Screenshot in macOS", "shortName": "SShot"},
+    {"name": "Cortana", "title": "Cortana in Windows", "shortName": "Cortana"},
+    {"name": "Siri", "title": "Siri in macOS", "shortName": "Siri"},
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     {"name": "Bluetooth Host 1", "title": "Bluetooth Host 1", "shortName": "BTH1"},
     {"name": "Bluetooth Host 2", "title": "Bluetooth Host 2", "shortName": "BTH2"},
     {"name": "Bluetooth Host 3", "title": "Bluetooth Host 3", "shortName": "BTH3"},
@@ -140,8 +148,13 @@
         "1,11",
         "1,12",
         {
+<<<<<<< HEAD
           "w": 2,
           "c": "#aaaaaa"
+=======
+          "c": "#aaaaaa",
+          "w": 2
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
         },
         "1,13",
         {
@@ -172,8 +185,13 @@
         "2,11",
         "2,12",
         {
+<<<<<<< HEAD
           "w": 1.5,
           "c": "#aaaaaa"
+=======
+          "c": "#aaaaaa",
+          "w": 1.5
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
         },
         "2,13",
         {
@@ -203,15 +221,25 @@
         "3,10",
         "3,11",
         {
+<<<<<<< HEAD
           "w": 2.25,
           "c": "#777777"
+=======
+          "c": "#777777",
+          "w": 2.25
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
         },
         "3,13"
       ],
       [
         {
+<<<<<<< HEAD
           "w": 2.25,
           "c": "#aaaaaa"
+=======
+          "c": "#aaaaaa",
+          "w": 2.25
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
         },
         "4,0",
         {
@@ -228,8 +256,13 @@
         "4,10",
         "4,11",
         {
+<<<<<<< HEAD
           "w": 2.75,
           "c": "#aaaaaa"
+=======
+          "c": "#aaaaaa",
+          "w": 2.75
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
         },
         "4,13",
         {
@@ -240,8 +273,13 @@
       ],
       [
         {
+<<<<<<< HEAD
           "w": 1.25,
           "c": "#aaaaaa"
+=======
+          "c": "#aaaaaa",
+          "w": 1.25
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
         },
         "5,0",
         {
@@ -253,6 +291,7 @@
         },
         "5,2",
         {
+<<<<<<< HEAD
           "w": 6.25,
           "c": "#cccccc"
         },
@@ -260,6 +299,15 @@
         {
           "w": 1.25,
           "c": "#aaaaaa"
+=======
+          "c": "#cccccc",
+          "w": 6.25
+        },
+        "5,6",
+        {
+          "c": "#aaaaaa",
+          "w": 1.25
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
         },
         "5,10",
         {

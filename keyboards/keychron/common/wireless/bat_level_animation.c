@@ -1,4 +1,5 @@
 
+<<<<<<< HEAD
 /* Copyright 2023~2025 @ Keychron (https://www.keychron.com)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -15,6 +16,8 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #include "quantum.h"
 #include "wireless.h"
 #include "indicator.h"
@@ -25,7 +28,12 @@
 #    include "lufa.h"
 #endif
 #include "eeprom.h"
+<<<<<<< HEAD
 #include "backlit_indicator.h"
+=======
+
+#if (defined(LED_MATRIX_ENABLE) || defined(RGB_MATRIX_ENABLE)) && defined(BAT_LEVEL_LED_LIST)
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
 #ifndef BAT_LEVEL_GROWING_INTERVAL
 #    define BAT_LEVEL_GROWING_INTERVAL 150
@@ -50,7 +58,11 @@ enum {
     BAT_LVL_ANI_BLINK_ON,
 };
 
+<<<<<<< HEAD
 static uint8_t  animation_state          = 0;
+=======
+static uint8_t  animation_state = 0;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 static uint32_t bat_lvl_ani_timer_buffer = 0;
 static uint8_t  bat_percentage;
 static uint8_t  cur_percentage;
@@ -62,6 +74,7 @@ static uint8_t r, g, b;
 extern indicator_config_t indicator_config;
 extern backlight_state_t  original_backlight_state;
 
+<<<<<<< HEAD
 #ifdef INDICATOR_LED_PINS
 __attribute__((weak)) void bat_level_indicate(uint8_t percentage) {
     pin_t   bat_lvl_led_pin_list[] = INDICATOR_LED_PINS;
@@ -102,16 +115,32 @@ void bat_level_animiation_start(uint8_t percentage) {
 #endif
 #ifdef INDICATOR_LED_PINS
     bat_level_indicate(percentage);
+=======
+void bat_level_animiation_start(uint8_t percentage) {
+    /* Turn on backlight mode for indicator */
+    indicator_enable();
+
+    animation_state          = BAT_LVL_ANI_GROWING;
+    bat_percentage           = percentage;
+    bat_lvl_ani_timer_buffer = timer_read32();
+    cur_percentage           = 0;
+    time_interval            = BAT_LEVEL_GROWING_INTERVAL;
+#ifdef RGB_MATRIX_ENABLE
+    r = g = b = 255;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #endif
 }
 
 void bat_level_animiation_stop(void) {
+<<<<<<< HEAD
 #if !defined(LED_MATRIX_ENABLE) && !defined(RGB_MATRIX_ENABLE)
     pin_t bat_lvl_led_pin_list[INDICATOR_LED_COUNT] = INDICATOR_LED_PINS;
     for (uint8_t i = 0; i < INDICATOR_LED_COUNT; i++) {
         gpio_write_pin(bat_lvl_led_pin_list[i], !INDICATORS_LED_PIN_ON_STATE);
     }
 #endif
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     animation_state = BAT_LVL_ANI_NONE;
 }
 
@@ -120,9 +149,14 @@ bool bat_level_animiation_actived(void) {
 }
 
 void bat_level_animiation_indicate(void) {
+<<<<<<< HEAD
 #ifdef BAT_LEVEL_LED_LIST
 #    ifdef LED_MATRIX_ENABLE
     uint8_t bat_lvl_led_list[10] = BAT_LEVEL_LED_LIST;
+=======
+#ifdef LED_MATRIX_ENABLE
+    uint8_t  bat_lvl_led_list[10] = BAT_LEVEL_LED_LIST;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
     for (uint8_t i = 0; i <= LED_MATRIX_LED_COUNT; i++) {
         led_matrix_set_value(i, 0);
@@ -131,10 +165,17 @@ void bat_level_animiation_indicate(void) {
     if (animation_state == BAT_LVL_ANI_GROWING || animation_state == BAT_LVL_ANI_BLINK_ON)
         for (uint8_t i = 0; i < cur_percentage / 10; i++)
             led_matrix_set_value(bat_lvl_led_list[i], 255);
+<<<<<<< HEAD
 #    endif
 
 #    ifdef RGB_MATRIX_ENABLE
     uint8_t bat_lvl_led_list[10] = BAT_LEVEL_LED_LIST;
+=======
+#endif
+
+#ifdef RGB_MATRIX_ENABLE
+    uint8_t  bat_lvl_led_list[10] = BAT_LEVEL_LED_LIST;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
     for (uint8_t i = 0; i <= RGB_MATRIX_LED_COUNT; i++) {
         rgb_matrix_set_color(i, 0, 0, 0);
@@ -145,7 +186,10 @@ void bat_level_animiation_indicate(void) {
             rgb_matrix_set_color(bat_lvl_led_list[i], r, g, b);
         }
     }
+<<<<<<< HEAD
 #    endif
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #endif
 }
 
@@ -176,12 +220,18 @@ void bat_level_animiation_update(void) {
 
         case BAT_LVL_ANI_BLINK_ON:
             animation_state = BAT_LVL_ANI_NONE;
+<<<<<<< HEAD
 #if defined(RGB_MATRIX_ENABLE) || defined(LED_MATRIX_ENABLE)
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
             indicator_eeconfig_reload();
             if (indicator_config.value == 0 && !LED_DRIVER_IS_ENABLED()) {
                 indicator_disable();
             }
+<<<<<<< HEAD
 #endif
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
             lpm_timer_reset();
             break;
 
@@ -193,6 +243,7 @@ void bat_level_animiation_update(void) {
 }
 
 void bat_level_animiation_task(void) {
+<<<<<<< HEAD
     if (animation_state && timer_elapsed32(bat_lvl_ani_timer_buffer) > time_interval) {
 #if defined(LED_MATRIX_ENABLE) || defined(RGB_MATRIX_ENABLE)
         bat_level_animiation_update();
@@ -201,3 +252,11 @@ void bat_level_animiation_task(void) {
 #endif
     }
 }
+=======
+    if (animation_state && sync_timer_elapsed32(bat_lvl_ani_timer_buffer) > time_interval) {
+        bat_level_animiation_update();
+    }
+}
+
+#endif
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)

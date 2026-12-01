@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 /* Copyright 2023 ~ 2025 @ Keychron (https://www.keychron.com)
+=======
+/* Copyright 2023 @ Keychron (https://www.keychron.com)
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -7,24 +11,40 @@
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+<<<<<<< HEAD
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
+=======
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
  */
 
 #pragma once
 
 #include "stdint.h"
 #include "hal.h"
+<<<<<<< HEAD
 #include "config.h"
+=======
+
+#ifndef WT_DRIVER
+#    define WT_DRIVER SPID1
+#endif
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
 // Error checking
 #if HAL_USE_SPI == FALSE
 #    error "Please enable SPI to use LKBT51"
 #endif
 
+<<<<<<< HEAD
 #if defined(WB32F3G71xx)
 #    ifndef WT_DRIVER
 #        define WT_DRIVER SPIDQ
@@ -35,6 +55,10 @@
 #    ifndef WT_DRIVER
 #        define WT_DRIVER SPID1
 #    endif
+=======
+#if !STM32_SPI_USE_SPI1 && !STM32_SPI_USE_SPI2 && !STM32_SPI_USE_SPI3
+#    error "WT driver activated but no SPI peripheral assigned"
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #endif
 
 #define PACKECT_HEADER_LEN 5
@@ -110,16 +134,22 @@ void lkbt51_send_nkro(uint8_t* report);
 void lkbt51_send_consumer(uint16_t report);
 void lkbt51_send_system(uint16_t report);
 void lkbt51_send_mouse(uint8_t* report);
+<<<<<<< HEAD
 void lkbt51_send_joysticks(uint8_t* report);
 void lkbt51_send_xinput(uint8_t* report);
 void lkbt51_send_raw_hid(uint8_t* data, uint8_t len);
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
 void lkbt51_become_discoverable(uint8_t host_idx, void* param);
 void lkbt51_connect(uint8_t hostIndex, uint16_t timeout);
 void lkbt51_disconnect(void);
 void lkbt51_switch_host(uint8_t hostIndex);
 void lkbt51_read_state_reg(uint8_t reg, uint8_t len);
+<<<<<<< HEAD
 void lkbt51_set_xinput_mode(bool enable);
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
 void lkbt51_update_bat_lvl(uint8_t bat_lvl);
 void lkbt51_update_bat_state(uint8_t bat_state);
@@ -129,7 +159,10 @@ void lkbt51_set_param(module_param_t* param);
 void lkbt51_get_param(module_param_t* param);
 void lkbt51_set_local_name(const char* name);
 void lkbt51_get_local_name(void);
+<<<<<<< HEAD
 void lkbt51_set_ms_swift_pair_name(const char* name);
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
 void lkbt51_factory_reset(uint8_t p2p4g_clr_msk);
 void lkbt51_int_pin_test(bool enable);

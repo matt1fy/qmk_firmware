@@ -63,7 +63,10 @@ const led_point_t k_led_matrix_center = LED_MATRIX_CENTER;
 #if defined(LED_MATRIX_BRIGHTNESS_TURN_OFF_VAL) && (LED_MATRIX_BRIGHTNESS_TURN_OFF_VAL >= LED_MATRIX_MAXIMUM_BRIGHTNESS)
 #    pragma error("LED_MATRIX_BRIGHTNESS_TURN_OFF_VAL must be less than LED_MATRIX_MAXIMUM_BRIGHTNESS")
 #endif
+<<<<<<< HEAD
 
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 // globals
 led_eeconfig_t led_matrix_eeconfig; // TODO: would like to prefix this with g_ for global consistancy, do this in another pr
 uint32_t       g_led_timer;
@@ -75,12 +78,19 @@ last_hit_t g_last_hit_tracker;
 #endif // LED_MATRIX_KEYREACTIVE_ENABLED
 
 // internals
+#ifdef LED_MATRIX_DRIVER_SHUTDOWN_ENABLE
+static bool driver_shutdown = false;
+#endif
 static bool            suspend_state     = false;
 static uint8_t         led_last_enable   = UINT8_MAX;
 static uint8_t         led_last_effect   = UINT8_MAX;
 static effect_params_t led_effect_params = {0, LED_FLAG_ALL, false};
 static led_task_states led_task_state    = SYNCING;
 #if LED_MATRIX_TIMEOUT > 0
+<<<<<<< HEAD
+=======
+static uint32_t led_anykey_timer;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 static uint32_t led_matrix_timeout = LED_MATRIX_TIMEOUT;
 #endif // LED_MATRIX_TIMEOUT > 0
 #ifdef LED_MATRIX_DRIVER_SHUTDOWN_ENABLE
@@ -102,7 +112,11 @@ EECONFIG_DEBOUNCE_HELPER(led_matrix, led_matrix_eeconfig);
 
 void led_matrix_increase_val_helper(bool write_to_eeprom);
 
+<<<<<<< HEAD
 void eeconfig_force_flush_led_matrix(void) {
+=======
+void eeconfig_update_led_matrix(void) {
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     eeconfig_flush_led_matrix(true);
 }
 
@@ -369,6 +383,10 @@ static void led_task_flush(uint8_t effect) {
         led_matrix_driver_shutdown();
     }
 #endif
+<<<<<<< HEAD
+=======
+
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     // next task
     led_task_state = SYNCING;
 }
@@ -380,8 +398,13 @@ void led_matrix_task(void) {
     // while suspended and just do a software shutdown. This is a cheap hack for now.
     bool suspend_backlight = suspend_state ||
 #if LED_MATRIX_TIMEOUT > 0
+<<<<<<< HEAD
                              (last_input_activity_elapsed() > led_matrix_timeout) ||
 #endif // LED_MATRIX_TIMEOUT > 0
+=======
+                             (led_anykey_timer > led_matrix_timeout) ||
+#endif // led_matrix_timeout > 0
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
                              false;
 
     uint8_t effect = suspend_backlight || !led_matrix_eeconfig.enable ? 0 : led_matrix_eeconfig.mode;
@@ -728,6 +751,7 @@ void led_matrix_set_flags_noeeprom(led_flags_t flags) {
 void led_matrix_disable_timeout_set(uint32_t timeout) {
     led_matrix_timeout = timeout;
 }
+<<<<<<< HEAD
 
 void led_matrix_disable_time_reset(void) {
     void last_matrix_activity_trigger(void);
@@ -736,6 +760,14 @@ void led_matrix_disable_time_reset(void) {
 
 bool led_matrix_timeouted(void) {
     return last_input_activity_elapsed() > led_matrix_timeout;
+=======
+void led_matrix_disable_time_reset(void) {
+    led_anykey_timer = 0;
+}
+
+bool led_matrix_timeouted(void) {
+    return led_anykey_timer > led_matrix_timeout;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 }
 #endif
 
@@ -758,6 +790,7 @@ __attribute__((weak)) bool led_matrix_driver_allow_shutdown(void) {
     return true;
 };
 #endif
+<<<<<<< HEAD
 
 // LED Matrix naming
 #undef LED_MATRIX_EFFECT
@@ -803,3 +836,5 @@ const char *led_matrix_get_mode_name(uint8_t mode) {
 }
 #    undef LED_MATRIX_EFFECT
 #endif // LED_MATRIX_MODE_NAME_ENABLE
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)

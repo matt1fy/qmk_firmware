@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 /* Copyright 2023 ~ 2025 @ lokher (https://www.keychron.com)
+=======
+/* Copyright 2023 @ lokher (https://www.keychron.com)
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -7,11 +11,19 @@
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+<<<<<<< HEAD
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
+=======
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
  */
 
 /******************************************************************************
@@ -28,6 +40,7 @@
 #include "lpm.h"
 #include "lpm_stm32f401.h"
 #include "config.h"
+<<<<<<< HEAD
 #include "hal.h"
 
 static pm_t power_mode = PM_RUN;
@@ -57,6 +70,11 @@ void lpm_pre_wakeup(void) {
 #endif
 }
 
+=======
+
+static pm_t power_mode = PM_RUN;
+
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 bool lpm_set(pm_t mode) {
     bool ret = true;
 
@@ -109,7 +127,11 @@ bool lpm_set(pm_t mode) {
     return ret;
 }
 
+<<<<<<< HEAD
 void lpm_standby(pm_t mode) {
+=======
+void enter_power_mode(pm_t mode) {
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #if STM32_HSE_ENABLED
     /* Switch to HSI */
     RCC->CFGR = (RCC->CFGR & (~STM32_SW_MASK)) | STM32_SW_HSI;
@@ -129,10 +151,17 @@ void lpm_standby(pm_t mode) {
     __WFI();
 
     SCB->SCR &= ~SCB_SCR_SLEEPDEEP_Msk;
+<<<<<<< HEAD
 }
 
 void lpm_wakeup_init(void) {
     stm32_clock_init();
+=======
+
+    writePinLow(BLUETOOTH_INT_OUTPUT_PIN);
+    stm32_clock_init();
+    writePinHigh(BLUETOOTH_INT_OUTPUT_PIN);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 }
 
 void usb_power_connect(void) {}

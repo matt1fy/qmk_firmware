@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 OPT_DEFS += -DFACTORY_TEST_ENABLE -DAPDAPTIVE_NKRO_ENABLE -DVIA_INSECURE
 OPT_DEFS += -DSTATE_NOTIFY_ENABLE
 
@@ -40,3 +41,15 @@ ifeq ($(strip $(USB_REPORT_INTERVAL_ENABLE)), yes)
 OPT_DEFS += -DUSB_REPORT_INTERVAL_ENABLE
 SRC += $(KEYCHRON_COMMON_DIR)/usb_report_rate.c
 endif
+=======
+OPT_DEFS += -DFACTORY_TEST_ENABLE
+
+KEYCHRON_COMMON_DIR = common
+SRC += \
+	$(KEYCHRON_COMMON_DIR)/keychron_task.c \
+    $(KEYCHRON_COMMON_DIR)/keychron_common.c \
+    $(KEYCHRON_COMMON_DIR)/factory_test.c
+
+VPATH += $(TOP_DIR)/keyboards/keychron/$(KEYCHRON_COMMON_DIR)
+
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)

@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 /* Copyright 2023 ~ 2025 @ lokher (https://www.keychron.com)
+=======
+/* Copyright 2023 @ lokher (https://www.keychron.com)
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -7,11 +11,19 @@
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+<<<<<<< HEAD
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
+=======
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
  */
 
 #include "quantum.h"
@@ -40,6 +52,7 @@ extern wt_func_t wireless_transport;
  * the anchor point of bluetooth interval. The bluetooth connection interval varies
  * if BLE is used, invoke report_buffer_set_inverval() to update the value
  */
+<<<<<<< HEAD
 #if defined(LK_WIRELESS_ENABLE)
 #    define REPORT_BUFFER_RETRY_INTERVAL 2
 uint8_t report_interval = DEFAULT_2P4G_REPORT_INVERVAL_MS;
@@ -47,6 +60,9 @@ uint8_t report_interval = DEFAULT_2P4G_REPORT_INVERVAL_MS;
 #    define REPORT_BUFFER_RETRY_INTERVAL 7
 uint8_t report_interval = DEFAULT_BLE_REPORT_INVERVAL_MS;
 #endif
+=======
+uint8_t report_interval = DEFAULT_2P4G_REPORT_INVERVAL_MS;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
 static uint32_t report_timer_buffer = 0;
 uint32_t        retry_time_buffer   = 0;
@@ -60,11 +76,22 @@ void report_buffer_task(void);
 
 void report_buffer_init(void) {
     // Initialise the report queue
+<<<<<<< HEAD
     //memset(&report_buffer_queue, 0, sizeof(report_buffer_queue));
+=======
+    memset(&report_buffer_queue, 0, sizeof(report_buffer_queue));
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     report_buffer_queue_head = 0;
     report_buffer_queue_tail = 0;
     retry                    = 0;
     report_timer_buffer      = timer_read32();
+<<<<<<< HEAD
+=======
+
+#ifdef KEYCHRON_CALLBACK_ENABLE
+    register_keychron_task(report_buffer_task, true);
+#endif
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 }
 
 bool report_buffer_enqueue(report_buffer_t *report) {
@@ -101,6 +128,10 @@ bool report_buffer_next_inverval(void) {
 }
 
 void report_buffer_set_inverval(uint8_t interval) {
+<<<<<<< HEAD
+=======
+    // OG_TRACE("report_buffer_set_inverval: %d\n\r", interval);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     report_interval = interval;
 }
 
@@ -113,11 +144,18 @@ void report_buffer_set_retry(uint8_t times) {
 }
 
 void report_buffer_task(void) {
+<<<<<<< HEAD
     if ((wireless_get_state() == WT_CONNECTED || (wireless_get_state() == WT_PARING && is_wireless_pin_code_entry()) )
     && (!report_buffer_is_empty() || retry) && report_buffer_next_inverval()) {
         bool pending_data = false;
 
         if (retry == 0) {
+=======
+    if (wireless_get_state() == WT_CONNECTED && (!report_buffer_is_empty() || retry) && report_buffer_next_inverval()) {
+        bool pending_data = false;
+
+        if (!retry) {
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
             if (report_buffer_dequeue(&kb_rpt) && kb_rpt.type != REPORT_TYPE_NONE) {
                 if (timer_read32() > 2) {
                     pending_data      = true;
@@ -126,7 +164,11 @@ void report_buffer_task(void) {
                 }
             }
         } else {
+<<<<<<< HEAD
             if (timer_elapsed32(retry_time_buffer) > REPORT_BUFFER_RETRY_INTERVAL) {
+=======
+            if (timer_elapsed32(retry_time_buffer) > 2) {
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
                 pending_data = true;
                 --retry;
                 retry_time_buffer = timer_read32();

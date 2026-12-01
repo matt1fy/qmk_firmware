@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 /* Copyright 2023 ~ 2025 @ Keychron (https://www.keychron.com)
+=======
+/* Copyright 2023 @ Keychron (https://www.keychron.com)
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -7,11 +11,19 @@
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+<<<<<<< HEAD
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
+=======
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
  */
 
 #include "quantum.h"
@@ -23,11 +35,19 @@
 #include "report_buffer.h"
 #include "factory_test.h"
 
+<<<<<<< HEAD
 extern void factory_test_send(bool usb, uint8_t* payload, uint8_t length);
 
 #ifndef RAW_EPSIZE
 #    define RAW_EPSIZE 32
 #endif
+=======
+extern void factory_test_send(uint8_t* payload, uint8_t length);
+
+#    ifndef RAW_EPSIZE
+#        define RAW_EPSIZE 32
+#    endif
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
 #ifndef SPI_SCK_PIN
 #    define SPI_SCK_PIN A5
@@ -49,18 +69,26 @@ extern void factory_test_send(bool usb, uint8_t* payload, uint8_t length);
 #    define SPI_MOSI_PAL_MODE 5
 #endif
 
+<<<<<<< HEAD
 #ifndef WIRELESS_TO_MCU_INT_PIN
 #    error "WIRELESS_TO_MCU_INT_PIN is not defined"
+=======
+#ifndef LKBT51_INT_INPUT_PIN
+#    error "LKBT51_INT_INPUT_PIN is not defined"
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #endif
 
 #ifndef LKBT51_TX_RETRY_COUNT
 #    define LKBT51_TX_RETRY_COUNT 3
 #endif
 
+<<<<<<< HEAD
 #ifndef LKBT51_COMM_TIMEOUT_MS
 #    define LKBT51_COMM_TIMEOUT_MS 2000
 #endif
 
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 // clang-format off
 enum {
     /* HID Report  */
@@ -71,15 +99,21 @@ enum {
     LKBT51_CMD_SEND_FN       = 0x15, // Not used currently
     LKBT51_CMD_SEND_MOUSE    = 0x16,
     LKBT51_CMD_SEND_BOOT_KB  = 0x17,
+<<<<<<< HEAD
     LKBT51_CMD_SEND_JOYSTICK = 0x18,
     LKBT51_CMD_SEND_XINPUT   = 0x19,
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     /* Bluetooth connections */
     LKBT51_CMD_PAIRING        = 0x21,
     LKBT51_CMD_CONNECT        = 0x22,
     LKBT51_CMD_DISCONNECT     = 0x23,
     LKBT51_CMD_SWITCH_HOST    = 0x24,
     LKBT51_CMD_READ_STATE_REG = 0x25,
+<<<<<<< HEAD
     LKBT51_CMD_XINPUT         = 0x26,
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     /* Battery */
     LKBT51_CMD_BATTERY_MANAGE = 0x31,
     LKBT51_CMD_UPDATE_BAT_LVL = 0x32,
@@ -93,7 +127,10 @@ enum {
     LKBT51_CMD_SET_NAME        = 0x45,
     LKBT51_CMD_GET_NAME        = 0x46,
     LKBT51_CMD_WRTE_CSTM_DATA  = 0x49,
+<<<<<<< HEAD
     LKBT51_CMD_SET_MS_SWIFT_PAIR_NAME = 0x4A,
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     /* DFU */
     LKBT51_CMD_GET_DFU_VER      = 0x60,
     LKBT51_CMD_HAND_SHAKE_TOKEN = 0x61,
@@ -105,10 +142,13 @@ enum {
     LKBT51_CMD_FACTORY_RESET = 0x71,
     LKBT51_CMD_IO_TEST       = 0x72,
     LKBT51_CMD_RADIO_TEST    = 0x73,
+<<<<<<< HEAD
     /* Wireless Raw HID */
     LKBT51_CMD_RAW_HID_INIT  = 0x91,
     LKBT51_CMD_RAW_HID_RX    = 0x92,
     LKBT51_CMD_RAW_HID_TX    = 0x93,
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     /* Event */
     LKBT51_EVT_LKBT51_CMD_RECEIVED = 0xA1,
     LKBT51_EVT_OTA_RSP             = 0xA3,
@@ -149,7 +189,10 @@ enum{
     LK_EVT_MSK_BATT = 0x01 << 2,
     LK_EVT_MSK_RESET = 0x01 << 3,
     LK_EVT_MSK_RPT_INTERVAL = 0x01 << 4,
+<<<<<<< HEAD
     LK_EVT_MSK_XINPUT = 0x01 << 6,
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     LK_EVT_MSK_MD = 0x01 << 7,
 };
 
@@ -160,11 +203,14 @@ static uint8_t  reg_offset          = 0xFF;
 static uint8_t  expect_len          = 22;
 static uint16_t connection_interval = 1;
 static uint32_t wake_time;
+<<<<<<< HEAD
 static uint32_t factory_reset_timer = 0;
 
 #ifdef LKBT51_RESET_PIN
 static volatile uint32_t lkbt51_last_comm_time = 0;
 #endif
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
 // clang-format off
 wt_func_t wireless_transport = {
@@ -177,6 +223,7 @@ wt_func_t wireless_transport = {
     lkbt51_send_consumer,
     lkbt51_send_system,
     lkbt51_send_mouse,
+<<<<<<< HEAD
 #ifdef JOYSTICK_ENABLE
     lkbt51_send_joysticks,
 #endif
@@ -186,18 +233,24 @@ wt_func_t wireless_transport = {
 #ifdef RAW_ENABLE
     lkbt51_send_raw_hid,
 #endif
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     lkbt51_update_bat_lvl,
     lkbt51_task
 };
 // clang-format on
 
+<<<<<<< HEAD
 #if defined(MCU_STM32)
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 /* Init SPI */
 const SPIConfig spicfg = {
     .circular = false,
     .slave    = false,
     .data_cb  = NULL,
     .error_cb = NULL,
+<<<<<<< HEAD
     .ssport   = PAL_PORT(MCU_TO_WIRELESS_INT_PIN),
     .sspad    = PAL_PAD(MCU_TO_WIRELESS_INT_PIN),
     .cr1      = SPI_CR1_MSTR | SPI_CR1_BR_1 | SPI_CR1_BR_0,
@@ -215,23 +268,48 @@ const SPIConfig spicfg = {
     .SPI_BaudRatePrescaler = 32U,
 };
 #endif
+=======
+    .ssport   = PAL_PORT(BLUETOOTH_INT_OUTPUT_PIN),
+    .sspad    = PAL_PAD(BLUETOOTH_INT_OUTPUT_PIN),
+    .cr1      = SPI_CR1_MSTR | SPI_CR1_BR_1 | SPI_CR1_BR_0,
+    .cr2      = 0U,
+};
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
 void lkbt51_init(bool wakeup_from_low_power_mode) {
 #ifdef LKBT51_RESET_PIN
     if (!wakeup_from_low_power_mode) {
+<<<<<<< HEAD
         gpio_set_pin_output_push_pull(LKBT51_RESET_PIN);
         gpio_write_pin_low(LKBT51_RESET_PIN);
         wait_ms(1);
         gpio_write_pin_high(LKBT51_RESET_PIN);
+=======
+        setPinOutput(LKBT51_RESET_PIN);
+        writePinLow(LKBT51_RESET_PIN);
+        wait_ms(1);
+        writePinHigh(LKBT51_RESET_PIN);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     }
 #endif
 
 #if (HAL_USE_SPI == TRUE)
+<<<<<<< HEAD
     palSetLineMode(SPI_SCK_PIN, PAL_MODE_ALTERNATE(SPI_CLK_PAL_MODE));
     palSetLineMode(SPI_MISO_PIN, PAL_MODE_ALTERNATE(SPI_MISO_PAL_MODE));
     palSetLineMode(SPI_MOSI_PIN, PAL_MODE_ALTERNATE(SPI_MOSI_PAL_MODE));
 
     if (WT_DRIVER.state == SPI_UNINIT) {
+=======
+    if (WT_DRIVER.state == SPI_UNINIT) {
+        setPinOutput(SPI_SCK_PIN);
+        writePinHigh(SPI_SCK_PIN);
+
+        palSetLineMode(SPI_SCK_PIN, PAL_MODE_ALTERNATE(SPI_CLK_PAL_MODE));
+        palSetLineMode(SPI_MISO_PIN, PAL_MODE_ALTERNATE(SPI_MISO_PAL_MODE));
+        palSetLineMode(SPI_MOSI_PIN, PAL_MODE_ALTERNATE(SPI_MOSI_PAL_MODE));
+
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
         if (wakeup_from_low_power_mode) {
             spiInit();
             return;
@@ -241,19 +319,32 @@ void lkbt51_init(bool wakeup_from_low_power_mode) {
     }
 #endif
 
+<<<<<<< HEAD
     gpio_set_pin_output_push_pull(MCU_TO_WIRELESS_INT_PIN);
     gpio_write_pin_high(MCU_TO_WIRELESS_INT_PIN);
 
     gpio_set_pin_input_high(WIRELESS_TO_MCU_INT_PIN);
+=======
+    setPinOutput(BLUETOOTH_INT_OUTPUT_PIN);
+    writePinHigh(BLUETOOTH_INT_OUTPUT_PIN);
+
+    setPinInputHigh(LKBT51_INT_INPUT_PIN);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 }
 
 static inline void lkbt51_wake(void) {
     if (timer_elapsed32(wake_time) > 3000) {
         wake_time = timer_read32();
 
+<<<<<<< HEAD
         palWriteLine(MCU_TO_WIRELESS_INT_PIN, 0);
         wait_ms(10);
         palWriteLine(MCU_TO_WIRELESS_INT_PIN, 1);
+=======
+        palWriteLine(BLUETOOTH_INT_OUTPUT_PIN, 0);
+        wait_ms(10);
+        palWriteLine(BLUETOOTH_INT_OUTPUT_PIN, 1);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
         wait_ms(300);
     }
 }
@@ -313,7 +404,10 @@ void lkbt51_send_cmd(uint8_t* payload, uint8_t len, bool ack_enable, bool retry)
     i += len;
     pkt[i++] = checksum & 0xFF;
     pkt[i++] = (checksum >> 8) & 0xFF;
+<<<<<<< HEAD
 
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #if HAL_USE_SPI
     if ((payload[0] & 0xF0) == 0x60)
         expect_len = 64;
@@ -359,11 +453,14 @@ void lkbt51_send_keyboard(uint8_t* report) {
     i += 8;
 
     lkbt51_send_cmd(payload, i, true, false);
+<<<<<<< HEAD
 #ifdef LKBT51_RESET_PIN
     if (!lkbt51_last_comm_time) {
         lkbt51_last_comm_time = timer_read32();
     }
 #endif
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 }
 
 void lkbt51_send_nkro(uint8_t* report) {
@@ -375,11 +472,14 @@ void lkbt51_send_nkro(uint8_t* report) {
     i += 20;
 
     lkbt51_send_cmd(payload, i, true, false);
+<<<<<<< HEAD
 #ifdef LKBT51_RESET_PIN
     if (!lkbt51_last_comm_time) {
         lkbt51_last_comm_time = timer_read32();
     }
 #endif
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 }
 
 void lkbt51_send_consumer(uint16_t report) {
@@ -392,22 +492,30 @@ void lkbt51_send_consumer(uint16_t report) {
     i += 4; // QMK doesn't send multiple consumer reports, just skip 2nd and 3rd consumer reports
 
     lkbt51_send_cmd(payload, i, true, false);
+<<<<<<< HEAD
 #ifdef LKBT51_RESET_PIN
     if (!lkbt51_last_comm_time) {
         lkbt51_last_comm_time = timer_read32();
     }
 #endif
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 }
 
 void lkbt51_send_system(uint16_t report) {
     uint8_t hid_usage = report & 0xFF;
 
+<<<<<<< HEAD
     if ((hid_usage < 0x81 || hid_usage > 0x83) && hid_usage != 0x9B && hid_usage != 0x00) return;
+=======
+    if (hid_usage < 0x81 || hid_usage > 0x83) return;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
     uint8_t i = 0;
     memset(payload, 0, PACKET_MAX_LEN);
 
     payload[i++] = LKBT51_CMD_SEND_SYSTEM;
+<<<<<<< HEAD
     if (hid_usage == 0x00) {
         payload[i++] = 0x00;
     } else if (hid_usage >= 0x81 && hid_usage <= 0x83) {
@@ -422,6 +530,11 @@ void lkbt51_send_system(uint16_t report) {
         lkbt51_last_comm_time = timer_read32();
     }
 #endif
+=======
+    payload[i++] = 0x01 << (hid_usage - 0x81);
+
+    lkbt51_send_cmd(payload, i, true, false);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 }
 
 void lkbt51_send_mouse(uint8_t* report) {
@@ -440,6 +553,7 @@ void lkbt51_send_mouse(uint8_t* report) {
     lkbt51_send_cmd(payload, i, false, false);
 }
 
+<<<<<<< HEAD
 void lkbt51_send_joysticks(uint8_t* report) {
     uint8_t i = 0;
     memset(payload, 0, PACKET_MAX_LEN);
@@ -472,6 +586,8 @@ void lkbt51_send_raw_hid(uint8_t* data, uint8_t len) {
     lkbt51_send_cmd(payload, i, false, false);
 }
 
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 /* Send ack to connection event, wireless module will retry 2 times if no ack received */
 void lkbt51_send_conn_evt_ack(void) {
     uint8_t i = 0;
@@ -521,11 +637,14 @@ void lkbt51_connect(uint8_t hostIndex, uint16_t timeout) {
 
     lkbt51_wake();
     lkbt51_send_cmd(payload, i, true, false);
+<<<<<<< HEAD
 #ifdef LKBT51_RESET_PIN
     if (!lkbt51_last_comm_time) {
         lkbt51_last_comm_time = timer_read32();
     }
 #endif
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 }
 
 void lkbt51_disconnect(void) {
@@ -535,10 +654,16 @@ void lkbt51_disconnect(void) {
     payload[i++] = LKBT51_CMD_DISCONNECT;
     payload[i++] = 0; // Sleep mode
 
+<<<<<<< HEAD
     if (WT_DRIVER.state != SPI_READY) spiStart(&WT_DRIVER, &spicfg);
     spiSelect(&WT_DRIVER);
     wait_ms(30);
     // spiUnselect(&WT_DRIVER);
+=======
+    spiSelect(&SPID1);
+    wait_ms(30);
+    // spiUnselect(&SPID1);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     wait_ms(70);
 
     lkbt51_send_cmd(payload, i, true, false);
@@ -566,6 +691,7 @@ void lkbt51_read_state_reg(uint8_t reg, uint8_t len) {
     lkbt51_send_cmd(payload, i, false, false);
 }
 
+<<<<<<< HEAD
 void lkbt51_set_xinput_mode(bool enable) {
     uint8_t i = 0;
     memset(payload, 0, PACKET_MAX_LEN);
@@ -576,6 +702,8 @@ void lkbt51_set_xinput_mode(bool enable) {
     lkbt51_send_cmd(payload, i, false, false);
 }
 
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 void lkbt51_update_bat_lvl(uint8_t bat_lvl) {
     uint8_t i = 0;
     memset(payload, 0, PACKET_MAX_LEN);
@@ -642,6 +770,7 @@ void lkbt51_get_local_name(void) {
     lkbt51_send_cmd(payload, i, false, false);
 }
 
+<<<<<<< HEAD
 void lkbt51_set_ms_swift_pair_name(const char* name) {
     uint8_t i   = 0;
     uint8_t len = strlen(name);
@@ -655,6 +784,8 @@ void lkbt51_set_ms_swift_pair_name(const char* name) {
     lkbt51_send_cmd(payload, i, false, false);
 }
 
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 void lkbt51_factory_reset(uint8_t p2p4g_clr_msk) {
     uint8_t i = 0;
     memset(payload, 0, PACKET_MAX_LEN);
@@ -664,7 +795,10 @@ void lkbt51_factory_reset(uint8_t p2p4g_clr_msk) {
 
     lkbt51_wake();
     lkbt51_send_cmd(payload, i, false, false);
+<<<<<<< HEAD
     factory_reset_timer = timer_read32();
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 }
 
 void lkbt51_int_pin_test(bool enable) {
@@ -736,10 +870,16 @@ void lkbt51_write_customize_data(uint8_t* data, uint8_t len) {
 }
 #ifdef RAW_ENABLE
 void lkbt51_dfu_tx(uint8_t rsp, uint8_t* data, uint8_t len, uint8_t sn) {
+<<<<<<< HEAD
     uint16_t       checksum        = 0;
     static uint8_t buf[RAW_EPSIZE] = {0};
     uint8_t        i               = 0;
     uint8_t        chunk_len       = len;
+=======
+    uint16_t checksum = 0;
+    uint8_t buf[RAW_EPSIZE] = {0};
+    uint8_t i               = 0;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
     buf[i++] = 0x03;
     buf[i++] = 0xAA;
@@ -748,6 +888,7 @@ void lkbt51_dfu_tx(uint8_t rsp, uint8_t* data, uint8_t len, uint8_t sn) {
     buf[i++] = ~len;
     buf[i++] = sn;
     buf[i++] = rsp;
+<<<<<<< HEAD
 
     if (chunk_len > RAW_EPSIZE - i) chunk_len = RAW_EPSIZE - i;
     memcpy(&buf[i], data, chunk_len);
@@ -769,6 +910,22 @@ void lkbt51_dfu_tx(uint8_t rsp, uint8_t* data, uint8_t len, uint8_t sn) {
         memcpy(&buf[1], data + offset, remaining);
         offset += remaining;
 
+=======
+    memcpy(&buf[i], data, len);
+    i += len;
+
+    for (uint8_t k = 0; k < i; k++)
+        checksum += buf[i];
+
+    raw_hid_send(buf, RAW_EPSIZE);
+
+    if (len > 25) {
+        i = 0;
+        memset(buf, 0, RAW_EPSIZE);
+        buf[i++] = 0x03;
+        memcpy(&buf[i], data + 25, len - 25);
+        i = i + len - 25;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
         raw_hid_send(buf, RAW_EPSIZE);
     }
 }
@@ -835,7 +992,11 @@ static void query_rsp_handler(uint8_t* data, uint8_t len) {
 
     switch (data[1]) {
         case LKBT51_CMD_IO_TEST:
+<<<<<<< HEAD
             factory_test_send(true, data, len);
+=======
+            factory_test_send(data, len);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
             break;
         default:
             break;
@@ -875,6 +1036,7 @@ static void lkbt51_event_handler(uint8_t evt_type, uint8_t* data, uint8_t len, u
             lkbt51_dfu_tx(LKBT51_EVT_OTA_RSP, data, len, sn);
 #endif
             break;
+<<<<<<< HEAD
         case LKBT51_CMD_RAW_HID_RX: {
             kc_printf("LKBT51_CMD_RAW_HID_RX\n");
             static uint8_t raw_hid_data[64];
@@ -883,6 +1045,8 @@ static void lkbt51_event_handler(uint8_t evt_type, uint8_t* data, uint8_t len, u
             event.params.raw_hid_data = raw_hid_data;
         } break;
 
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
         default:
             kc_printf("Unknown event!!!\n");
             break;
@@ -899,7 +1063,11 @@ void lkbt51_task(void) {
     static uint8_t len              = 0xff;
     static uint8_t sn               = 0;
 
+<<<<<<< HEAD
     if (gpio_read_pin(WIRELESS_TO_MCU_INT_PIN) == 0) {
+=======
+    if (readPin(LKBT51_INT_INPUT_PIN) == 0) {
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
         uint8_t buf[BUFFER_SIZE] = {0};
         lkbt51_read(buf, expect_len);
 
@@ -912,9 +1080,12 @@ void lkbt51_task(void) {
         } else if (pbuf[0] == 0xAA) {
             wireless_event_t event    = {0};
             uint8_t          evt_mask = pbuf[1];
+<<<<<<< HEAD
 #ifdef LKBT51_RESET_PIN
             lkbt51_last_comm_time = 0;
 #endif
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
             if (evt_mask & LK_EVT_MSK_RESET) {
                 event.evt_type      = EVT_RESET;
@@ -936,10 +1107,13 @@ void lkbt51_task(void) {
                         break;
                     case LKBT51_DISCONNECTED:
                         event.evt_type = EVT_DISCONNECTED;
+<<<<<<< HEAD
                         if (factory_reset_timer && timer_elapsed32(factory_reset_timer) < 3000) {
                             factory_reset_timer = 0;
                             event.data          = 1;
                         }
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
                         break;
                     case LKBT51_PINCODE_ENTRY:
                         event.evt_type = EVT_BT_PINCODE_ENTRY;
@@ -1013,6 +1187,7 @@ void lkbt51_task(void) {
             }
         }
     }
+<<<<<<< HEAD
     // Check if we need to reset the module
 #ifdef LKBT51_RESET_PIN
     if (lkbt51_last_comm_time && timer_elapsed32(lkbt51_last_comm_time) > LKBT51_COMM_TIMEOUT_MS) {
@@ -1026,4 +1201,6 @@ void lkbt51_task(void) {
         lkbt51_last_comm_time = 0;
     }
 #endif
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 }

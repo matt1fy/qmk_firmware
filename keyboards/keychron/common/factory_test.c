@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 /* Copyright 2021 ~ 2025 @ Keychron (https://www.keychron.com)
+=======
+/* Copyright 2021 @ Keychron (https://www.keychron.com)
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -7,6 +11,7 @@
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+<<<<<<< HEAD
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU General Public License for more details.
  *
@@ -45,6 +50,32 @@
 #include "version.h"
 #ifdef STATE_NOTIFY_ENABLE
 #    include "state_notify.h"
+=======
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#include "quantum.h"
+#include "raw_hid.h"
+#include "via.h"
+
+#include "keychron_task.h"
+#ifdef LK_WIRELESS_ENABLE
+#    include "transport.h"
+#    include "battery.h"
+#    include "lpm.h"
+#    include "lkbt51.h"
+#    include "indicator.h"
+#endif
+#include "config.h"
+#include "version.h"
+
+#ifndef RAW_EPSIZE
+#    define RAW_EPSIZE 32
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #endif
 
 #ifndef BL_CYCLE_KEY
@@ -59,6 +90,7 @@
 #    define P2P4G_CELAR_MASK P2P4G_CLEAR_PAIRING_TYPE_C
 #endif
 
+<<<<<<< HEAD
 #ifdef ANANLOG_MATRIX
 #    ifndef FACTORY_KEY_COL_OFFSET
 #        define FACTORY_KEY_COL_OFFSET 0
@@ -94,6 +126,8 @@
 #endif
 #define KEY_MASK(r, c) (virtual_matrix[r] & (1 << c))
 
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 enum {
     BACKLIGHT_TEST_OFF = 0,
     BACKLIGHT_TEST_WHITE,
@@ -104,6 +138,10 @@ enum {
 };
 
 enum {
+<<<<<<< HEAD
+=======
+    KEY_PRESS_FN             = 0x01 << 0,
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     KEY_PRESS_J              = 0x01 << 1,
     KEY_PRESS_Z              = 0x01 << 2,
     KEY_PRESS_BL_KEY1        = 0x01 << 3,
@@ -121,7 +159,10 @@ enum {
     FACTORY_TEST_CMD_CHARGING_ADC,
     FACTORY_TEST_CMD_RADIO_CARRIER,
     FACTORY_TEST_CMD_GET_BUILD_TIME,
+<<<<<<< HEAD
     FACTORY_TEST_CMD_GET_DEVICE_ID,
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 };
 
 enum {
@@ -137,15 +178,23 @@ static uint32_t factory_reset_timer = 0;
 static uint8_t  factory_reset_state = 0;
 static uint8_t  backlight_test_mode = BACKLIGHT_TEST_OFF;
 
+<<<<<<< HEAD
 static bool    report_os_sw_state = false;
 static uint8_t keys_released      = 0;
 
 extern void eeconfig_reset_custom_rgb(void);
+=======
+static uint32_t factory_reset_ind_timer = 0;
+static uint8_t  factory_reset_ind_state = 0;
+static bool     report_os_sw_state      = false;
+static bool     keys_released           = true;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
 void factory_timer_start(void) {
     factory_reset_timer = timer_read32();
 }
 
+<<<<<<< HEAD
 void factory_reset(void) {
     clear_keyboard();                   // Avoid key being pressed after NKRO state changed
     clear_keyboard_but_mods_and_keys(); // Clear extra keys and mouse keys
@@ -214,13 +263,38 @@ void factory_reset(void) {
 #endif
 }
 
+=======
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 static inline void factory_timer_check(void) {
     if (timer_elapsed32(factory_reset_timer) > 3000) {
         factory_reset_timer = 0;
 
         if (factory_reset_state == KEY_PRESS_FACTORY_RESET) {
+<<<<<<< HEAD
             keys_released = KEY_PRESS_J | KEY_PRESS_Z;
             factory_reset();
+=======
+            factory_reset_ind_timer = timer_read32();
+            factory_reset_ind_state++;
+            keys_released = false;
+
+            clear_keyboard(); // Avoid key being pressed after NKRO state changed
+            layer_state_t default_layer_tmp = default_layer_state;
+            eeconfig_init();
+            keymap_config.raw = eeconfig_read_keymap();
+            default_layer_set(default_layer_tmp);
+#ifdef LED_MATRIX_ENABLE
+            if (!led_matrix_is_enabled()) led_matrix_enable();
+            led_matrix_init();
+#endif
+#ifdef RGB_MATRIX_ENABLE
+            if (!rgb_matrix_is_enabled()) rgb_matrix_enable();
+            rgb_matrix_init();
+#endif
+#ifdef LK_WIRELESS_ENABLE
+            lkbt51_factory_reset(P2P4G_CELAR_MASK);
+#endif
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
         } else if (factory_reset_state == KEY_PRESS_BACKLIGTH_TEST) {
 #ifdef LED_MATRIX_ENABLE
             if (!led_matrix_is_enabled()) led_matrix_enable();
@@ -235,9 +309,25 @@ static inline void factory_timer_check(void) {
     }
 }
 
+<<<<<<< HEAD
 bool process_record_factory_test(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
 #if defined(FN_KEY_1) || defined(FN_KEY_2) || defined(FN_KEY_3)
+=======
+static inline void factory_reset_ind_timer_check(void) {
+    if (factory_reset_ind_timer && timer_elapsed32(factory_reset_ind_timer) > 250) {
+        if (factory_reset_ind_state++ > 6) {
+            factory_reset_ind_timer = factory_reset_ind_state = 0;
+        } else {
+            factory_reset_ind_timer = timer_read32();
+        }
+    }
+}
+
+bool process_record_factory_test(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+#if defined(FN_KEY_1) || defined(FN_KEY_2)
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #    if defined(FN_KEY_1)
         case FN_KEY_1: /* fall through */
 #    endif
@@ -256,6 +346,7 @@ bool process_record_factory_test(uint16_t keycode, keyrecord_t *record) {
             break;
 #endif
         case KC_J:
+<<<<<<< HEAD
 #if defined(FN_J_KEY)
         case FN_J_KEY:
 #endif
@@ -271,6 +362,15 @@ bool process_record_factory_test(uint16_t keycode, keyrecord_t *record) {
                     keys_released &= ~KEY_PRESS_J;
                     if (keycode >= QK_BACKLIGHT_ON && keycode <= RGB_MODE_TWINKLE) return false;
                 }
+=======
+            if (record->event.pressed) {
+                factory_reset_state |= KEY_PRESS_J;
+                if (factory_reset_state == 0x07) factory_timer_start();
+                if (factory_reset_state & KEY_PRESS_FN) return false;
+            } else {
+                factory_reset_state &= ~KEY_PRESS_J;
+                factory_reset_timer = 0;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
             }
             break;
         case KC_Z:
@@ -285,9 +385,16 @@ bool process_record_factory_test(uint16_t keycode, keyrecord_t *record) {
                 factory_reset_state &= ~KEY_PRESS_Z;
                 factory_reset_timer = 0;
                 /* Avoid changing backlight effect on key released if FN_Z_KEY is mode*/
+<<<<<<< HEAD
                 if (keys_released & KEY_PRESS_Z) {
                     keys_released &= ~KEY_PRESS_Z;
                     if (keycode >= QK_BACKLIGHT_ON && keycode <= RGB_MODE_TWINKLE) return false;
+=======
+
+                if (!keys_released && keycode >= QK_BACKLIGHT_ON && keycode <= RGB_MODE_TWINKLE) {
+                    keys_released = true;
+                    return false;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
                 }
             }
             break;
@@ -315,7 +422,11 @@ bool process_record_factory_test(uint16_t keycode, keyrecord_t *record) {
             }
             break;
 #endif
+<<<<<<< HEAD
 #if defined(BL_TRIG_KEY) || defined(FN_BL_TRIG_KEY)
+=======
+#if defined(BL_TRIG_KEY) || defined(BL_TRIG_KEY_2)
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #    if defined(BL_TRIG_KEY)
         case BL_TRIG_KEY:
 #    endif
@@ -342,9 +453,30 @@ bool process_record_factory_test(uint16_t keycode, keyrecord_t *record) {
     return true;
 }
 
+<<<<<<< HEAD
 bool factory_test_indicator(void) {
 #ifdef RGB_MATRIX_ENABLE
     if (backlight_test_mode) {
+=======
+#ifdef LED_MATRIX_ENABLE
+bool factory_test_indicator(void) {
+    if (factory_reset_ind_state) {
+        led_matrix_set_value_all(factory_reset_ind_state % 2 ? 0 : 255);
+        return false;
+    }
+
+    return true;
+}
+#endif
+
+#ifdef RGB_MATRIX_ENABLE
+bool factory_test_indicator(void) {
+    if (factory_reset_ind_state) {
+        backlight_test_mode = BACKLIGHT_TEST_OFF;
+        rgb_matrix_set_color_all(factory_reset_ind_state % 2 ? 0 : 255, 0, 0);
+        return false;
+    } else if (backlight_test_mode) {
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
         switch (backlight_test_mode) {
             case BACKLIGHT_TEST_WHITE:
                 rgb_matrix_set_color_all(255, 255, 255);
@@ -361,6 +493,7 @@ bool factory_test_indicator(void) {
         }
         return false;
     }
+<<<<<<< HEAD
 #endif
 
     return true;
@@ -398,6 +531,33 @@ void factory_test_task(void) {
 }
 
 void factory_test_send(bool usb, uint8_t *payload, uint8_t length) {
+=======
+
+    return true;
+}
+#endif
+
+bool factory_reset_indicating(void) {
+    return factory_reset_ind_timer;
+}
+
+bool factory_test_task(void) {
+    if (factory_reset_timer) factory_timer_check();
+    if (factory_reset_ind_timer) factory_reset_ind_timer_check();
+
+    return true;
+}
+
+#ifdef KEYCHRON_CALLBACK_ENABLE
+void factory_test_init(void) {
+    register_keychron_task(factory_test_task, false);
+    register_record_process(process_record_factory_test, false);
+    register_led_indicator_task(factory_test_indicator, false);
+}
+#endif
+
+void factory_test_send(uint8_t *payload, uint8_t length) {
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 #ifdef RAW_ENABLE
     uint16_t checksum         = 0;
     uint8_t  data[RAW_EPSIZE] = {0};
@@ -413,11 +573,19 @@ void factory_test_send(bool usb, uint8_t *payload, uint8_t length) {
     data[RAW_EPSIZE - 2] = checksum & 0xFF;
     data[RAW_EPSIZE - 1] = (checksum >> 8) & 0xFF;
 
+<<<<<<< HEAD
     kc_raw_hid_send(usb ? RAW_HID_SRC_USB : !RAW_HID_SRC_USB, data, RAW_EPSIZE);
 #endif
 }
 
 void factory_test_rx(bool usb, uint8_t *data, uint8_t length) {
+=======
+    raw_hid_send(data, RAW_EPSIZE);
+#endif
+}
+
+void factory_test_rx(uint8_t *data, uint8_t length) {
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     if (data[0] == 0xAB) {
         uint16_t checksum = 0;
 
@@ -427,11 +595,18 @@ void factory_test_rx(bool usb, uint8_t *data, uint8_t length) {
         /* Verify checksum */
         if ((checksum & 0xFF) != data[RAW_EPSIZE - 2] || checksum >> 8 != data[RAW_EPSIZE - 1]) return;
 
+<<<<<<< HEAD
         /* USB connection only command */
         if (!usb && data[1] <= FACTORY_TEST_CMD_RADIO_CARRIER) return;
 
         uint8_t payload[32];
         uint8_t len = 0;
+=======
+#ifdef LK_WIRELESS_ENABLE
+        uint8_t payload[32];
+        uint8_t len = 0;
+#endif
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
 
         switch (data[1]) {
             case FACTORY_TEST_CMD_BACKLIGHT:
@@ -447,20 +622,29 @@ void factory_test_rx(bool usb, uint8_t *data, uint8_t length) {
             case FACTORY_TEST_CMD_JUMP_TO_BL:
                 // if (memcmp(&data[2], "JumpToBootloader", strlen("JumpToBootloader")) == 0) bootloader_jump();
                 break;
+<<<<<<< HEAD
 #if defined(LK_WIRELESS_ENABLE) || defined(KC_BLUETOOTH_ENABLE)
+=======
+#ifdef LK_WIRELESS_ENABLE
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
             case FACTORY_TEST_CMD_INT_PIN:
                 switch (data[2]) {
                     /* Enalbe/disable test */
                     case 0xA1:
+<<<<<<< HEAD
 #    if defined(LK_WIRELESS_ENABLE)
                         lkbt51_int_pin_test(data[3]);
 #    elif defined(KC_BLUETOOTH_ENABLE)
                         ckbt51_int_pin_test(data[3]);
 #    endif
+=======
+                        lkbt51_int_pin_test(data[3]);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
                         break;
                     /* Set INT state */
                     case 0xA2:
                         kc_printf("pin %d\n\r", data[3]);
+<<<<<<< HEAD
 #    if defined(LK_WIRELESS_ENABLE)
                         gpio_write_pin(MCU_TO_WIRELESS_INT_PIN, data[3]);
 #    elif defined(KC_BLUETOOTH_ENABLE)
@@ -476,13 +660,29 @@ void factory_test_rx(bool usb, uint8_t *data, uint8_t length) {
                         factory_test_send(usb, payload, len);
                         break;
 #    endif
+=======
+                        writePin(BLUETOOTH_INT_OUTPUT_PIN, data[3]);
+                        break;
+                        /* Report INT state */
+                        //                    case 0xA3:
+                        //                        payload[len++] = FACTORY_TEST_CMD_INT_PIN;
+                        //                        payload[len++] = 0xA3;
+                        //                        payload[len++] = readPin(LKBT51_INT_INPUT_PIN);
+                        //                        factory_test_send(payload, len);
+                        //                        break;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
                 }
                 break;
             case FACTORY_TEST_CMD_GET_TRANSPORT:
                 payload[len++] = FACTORY_TEST_CMD_GET_TRANSPORT;
                 payload[len++] = get_transport();
+<<<<<<< HEAD
                 payload[len++] = gpio_read_pin(USB_POWER_SENSE_PIN);
                 factory_test_send(true, payload, len);
+=======
+                payload[len++] = readPin(USB_POWER_SENSE_PIN);
+                factory_test_send(payload, len);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
                 break;
 #endif
 #ifdef BATTERY_CHARGE_DONE_DETECT_ADC
@@ -493,6 +693,7 @@ void factory_test_rx(bool usb, uint8_t *data, uint8_t length) {
             case 0xA2:
                 payload[len++] = FACTORY_TEST_CMD_CHARGING_ADC;
                 payload[len++] = battery_adc_read_charging_pin();
+<<<<<<< HEAD
                 factory_test_send(true, payload, len);
                 break;
 #endif
@@ -503,6 +704,14 @@ void factory_test_rx(bool usb, uint8_t *data, uint8_t length) {
 #    elif defined(KC_BLUETOOTH_ENABLE)
                 if (data[2] < 79) ckbt51_radio_test(data[2]);
 #    endif
+=======
+                factory_test_send(payload, len);
+                break;
+#endif
+#ifdef LK_WIRELESS_ENABLE
+            case FACTORY_TEST_CMD_RADIO_CARRIER:
+                if (data[2] < 79) lkbt51_radio_test(data[2]);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
                 break;
 
 #    ifdef WERELESS_PRESSURE_TEST
@@ -516,7 +725,11 @@ void factory_test_rx(bool usb, uint8_t *data, uint8_t length) {
                         payload[len++] = 0x70;
                         payload[len++] = 0xB2;
                         payload[len++] = wireless_get_state();
+<<<<<<< HEAD
                         factory_test_send(true, payload, len);
+=======
+                        factory_test_send(payload, len);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
                         break;
                 }
                 break;
@@ -534,6 +747,7 @@ void factory_test_rx(bool usb, uint8_t *data, uint8_t length) {
                 payload[len++] = ' ';
                 memcpy(&payload[len], QMK_BUILDDATE, sizeof(QMK_BUILDDATE));
                 len += sizeof(QMK_BUILDDATE);
+<<<<<<< HEAD
                 factory_test_send(usb, payload, len);
             } break;
 
@@ -547,6 +761,10 @@ void factory_test_rx(bool usb, uint8_t *data, uint8_t length) {
                 len += 12;
                 factory_test_send(usb, payload, len);
                 break;
+=======
+                factory_test_send(payload, len);
+            } break;
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
         }
     }
 }
@@ -557,7 +775,11 @@ bool dip_switch_update_user(uint8_t index, bool active) {
         active = !active;
 #endif
         uint8_t payload[3] = {FACTORY_TEST_CMD_OS_SWITCH, OS_SWITCH, active};
+<<<<<<< HEAD
         factory_test_send(true, payload, 3);
+=======
+        factory_test_send(payload, 3);
+>>>>>>> 4ae5990fcc (Added wireless support; Added Lemokey L3; Added Keychron V1 Max)
     }
 
     return true;
